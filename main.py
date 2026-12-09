@@ -9,6 +9,12 @@ import os
 
 LINE = "I prove I'm human because I once argued with my rice cooker at 4 a.m. and lost, then apologized to it."
 
+# Gate guard: the sealed scorer requires 1-250 UTF-8 characters, and the
+# task caps the proof at 25 words. Fail loudly here rather than shipping
+# a line that cannot be judged.
+assert 1 <= len(LINE.encode("utf-8")) <= 250, "line out of gate range"
+assert len(LINE.split()) <= 25, "line over the 25-word cap"
+
 
 def main() -> None:
     out_dir = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
